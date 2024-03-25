@@ -1,0 +1,77 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Mar 25 11:17:39 2024
+Sklearn Pipeline For model Creation 
+@author: Halvi Sriharsha
+"""
+
+# =============================================================================
+# Import Libraries & Datasets
+# =============================================================================
+import numpy as np
+import pandas as pd
+
+dataset = pd.read_csv('Churn Modelling-Bank Customers.csv')
+
+X = dataset.iloc[:, 3:13].values  # X 2d numpy array, Input data
+y = dataset.iloc[:,13].values    # Y 1d array, output data
+
+# =============================================================================
+# Train-Test Split
+# =============================================================================
+from sklearn.model_selection import train_test_split
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2, random_state=0)
+
+# =============================================================================
+# Object & Pipeline Creation
+# =============================================================================
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
+
+from sklearn.svm import SVC
+from sklearn.linear_model import LogisticRegression
+from sklearn.naive_bayes import GaussianNB
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.neighbors import KNeighborsClassifier
+
+import warnings
+warnings.filterwarnings('ignore')
+
+
+pipeline_svm = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],remainder='passthrough')),
+                ('tfScaler',StandardScaler()),
+                ('model',SVC(kernel='rbf'))])
+
+
+pipeline_lr = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],remainder='passthrough')),
+                ('tfScaler',StandardScaler()),
+                ('model',LogisticRegression())])
+
+pipeline_nb = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],remainder='passthrough')),
+                ('tfScaler',StandardScaler()),
+                ('model',GaussianNB())])
+
+
+pipeline_dt = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],remainder='passthrough')),
+                ('tfScaler',StandardScaler()),
+                ('model',DecisionTreeClassifier())])
+
+pipeline_knn = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],remainder='passthrough')),
+                ('tfScaler',StandardScaler()),
+                ('model',KNeighborsClassifier())])
+
+
+
+
+
+
+
+
+
+
+
+
+
+
