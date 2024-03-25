@@ -1,0 +1,10 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Mon Mar 25 12:14:35 2024
+
+@author: adminuser
+"""
+google Drive Link
+https://drive.google.com/drive/folders/1Yfgxz3qWRQoDObRFQW3-uI8tXCTgePQo?usp=sharing
+
+https://github.com/meghakarale/DataScience-Reference-Repository
