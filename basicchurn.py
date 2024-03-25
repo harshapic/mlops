@@ -35,6 +35,16 @@ X = colTF.fit_transform(X).astype('float')
 from sklearn.model_selection import train_test_split
 X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.2, random_state=0)
 
+# =============================================================================
+# Scaling of Values
+# =============================================================================
+from sklearn.preprocessing import StandardScaler
+scObj = StandardScaler()
+
+scObj.fit(X_train)      # scale is learned
+
+X_train = scObj.transform(X_train)
+X_test = scObj.transform(X_test)
 
 
 
