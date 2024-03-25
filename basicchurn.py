@@ -46,6 +46,9 @@ scObj.fit(X_train)      # scale is learned
 X_train = scObj.transform(X_train)
 X_test = scObj.transform(X_test)
 
+X_train[0,:] # X_train[rowIndex, ColIndex] 0th row, : all columns
+intf = scObj.inverse_transform(X_train[0,:])
+
 
 
 
