@@ -78,7 +78,31 @@ for i , pipe in enumerate(pipeList):
     print("{0} Test Accuracy: {1}".format(pipeDict[i],pipe.score(X_test,y_test)))
     
     
+# =============================================================================
+# K-Fold Cross validation
+# =============================================================================
+from sklearn.model_selection import cross_val_score
+cvs = cross_val_score(pipeline_svm,X_train,y_train,cv=10)
 
+print("Mean of all score ", cvs.mean())
+print("Std of all score ", cvs.std())
+
+# =============================================================================
+# Single Prediction
+# =============================================================================
+userInput = [[619, 'France', 'Female', 42, 2, 0.0, 1, 1, 1, 101348.88]]
+
+prediction = pipeline_svm.predict(userInput)
+
+print("Predicted value ", prediction[0])
+
+# =============================================================================
+# Saving all the Artifacts Encoder,Scaler, Model
+# =============================================================================
+
+import joblib
+
+joblib.dump(pipeline_svm , 'modelPipeSVM.pkl')
 
 
 
