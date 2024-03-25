@@ -12,7 +12,7 @@ import pandas as pd
 
 dataset = pd.read_csv('Churn Modelling-Bank Customers.csv')
 
-X = dataset.iloc[:, 3:13].values  # X 2d numpy array, Input data
+x = dataset.iloc[:, 3:13].values  # X 2d numpy array, Input data
 y = dataset.iloc[:,13].values    # Y 1d array, output data
 
 # =============================================================================
