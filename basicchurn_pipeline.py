@@ -63,7 +63,21 @@ pipeline_knn = Pipeline(steps=[('tfOHE',ColumnTransformer([('encoder',OneHotEnco
                 ('model',KNeighborsClassifier())])
 
 
+# =============================================================================
+# Model Training & Testing 
+# =============================================================================
+pipeList = [pipeline_svm,pipeline_lr,pipeline_nb,pipeline_dt,pipeline_knn]
 
+pipeDict = {0:"Support Vector Machine",1:"Logistic Regression",2:"Naive Bayes",3:"DecisionTree",4:"KNN"}
+
+
+for pipe in pipeList:
+    pipe.fit(X_train,y_train)
+    
+for i , pipe in enumerate(pipeList):
+    print("{0} Test Accuracy: {1}".format(pipeDict[i],pipe.score(X_test,y_test)))
+    
+    
 
 
 
