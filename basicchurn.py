@@ -49,6 +49,24 @@ X_test = scObj.transform(X_test)
 X_train[0,:] # X_train[rowIndex, ColIndex] 0th row, : all columns
 intf = scObj.inverse_transform(X_train[0,:])
 
+# =============================================================================
+# Modle Implementation
+# =============================================================================
+from sklearn.svm import SVC
+classifier = SVC(kernel='rbf')
+
+classifier.fit(X_train,y_train)   # trained model classifier
+# Trained Model artifact
+
+# =============================================================================
+# Model Testing
+# =============================================================================
+y_pred = classifier.predict(X_test)
+
+from sklearn.metrics import accuracy_score, confusion_matrix
+acc =  accuracy_score(y_test, y_pred)
+cm = confusion_matrix(y_test, y_pred)
+
 
 
 
