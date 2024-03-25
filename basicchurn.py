@@ -67,6 +67,14 @@ from sklearn.metrics import accuracy_score, confusion_matrix
 acc =  accuracy_score(y_test, y_pred)
 cm = confusion_matrix(y_test, y_pred)
 
+# =============================================================================
+# K-Fold Cross validation
+# =============================================================================
+from sklearn.model_selection import cross_val_score
+cvs = cross_val_score(classifier,X_train,y_train,cv=10)
+
+print("Mean of all score ", cvs.mean())
+print("Std of all score ", cvs.std())
 
 
 
