@@ -12,8 +12,38 @@ import pandas as pd
 
 dataset = pd.read_csv('Churn Modelling-Bank Customers.csv')
 
-X = dataset.iloc[:, 3:13].values  # X 2d numpy array
-y = dataset.iloc[:,13].values    # Y 1d array
+X = dataset.iloc[:, 3:13].values  # X 2d numpy array, Input data
+y = dataset.iloc[:,13].values    # Y 1d array, output data
+
+# =============================================================================
+# Encoding Column Geography ar index 1, Gender at Index 2
+# =============================================================================
+
+from sklearn.preprocessing import OneHotEncoder
+from sklearn.compose import ColumnTransformer
+
+# Create Object of OneHotEncoder
+
+colTF = ColumnTransformer([('encoder',OneHotEncoder(drop='first'), [1,2])],
+                          remainder='passthrough')
+
+X = colTF.fit_transform(X).astype('float')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
