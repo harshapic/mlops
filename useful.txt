@@ -2,8 +2,11 @@
 """
 Created on Mon Mar 25 12:14:35 2024
 
-@author: adminuser
+@author: Halvi Sriharsha
 """
+
+pip install numpy==1.23.1 
+pip install pandas==1.1.1
 google Drive Link
 https://drive.google.com/drive/folders/1Yfgxz3qWRQoDObRFQW3-uI8tXCTgePQo?usp=sharing
 
