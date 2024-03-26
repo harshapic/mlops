@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Normal Call To Pickle
-@author: TSE
+@author: Halvi Sriharsha
 """
 import joblib
 model = joblib.load(r"IrisModel.pkl")
