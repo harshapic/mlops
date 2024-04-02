@@ -1,0 +1,14 @@
+
+
+Step1:  Modify the pickle path in Iris_Flasgger.py, save changes
+
+Step2:
+
+Open anaconda prompt
+
+python  __<path>__\appRequest.py"
+
+
+open url in browser    
+
+http://localhost:5000

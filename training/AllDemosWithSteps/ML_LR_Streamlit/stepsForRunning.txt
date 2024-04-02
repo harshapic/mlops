@@ -1,0 +1,24 @@
+# pip install streamlit    # make sure streamlit is installed
+
+#start anaconda prompt / terminal 
+
+streamlit run  __<path>__\appStreamlit.py
+
+http://<ip-address>:8501
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

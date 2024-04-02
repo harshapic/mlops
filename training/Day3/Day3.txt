@@ -1,0 +1,241 @@
+
+
+
+dvc pipeline Creation / Jenkins / Gitlab / Cloud Devops pipeline
+
+Experimentation	=>Trial and error and diff models that are prepared
+
+Experiments
+
+Stage_01		Collect Data					-- Cleaning Rules to apply
+										-- rawCleanedData.csv
+
+
+
+Stage_02		Prepare Train Test Data			-- Accept input from Stage_01
+										-- train.csv test.csv
+
+Stage_03		Train the Algorithm				-- Accept input from Stage_02
+										-- model pickle saved
+
+
+
+
+The Old Days
+				Application run business . IF application breaks , business break
+
+						
+				Most application run on server
+				Servers are of Enterprise level configuration
+				Only one application per server used to run
+
+
+Hello VMWARE !!! 
+
+				VMware Inc - the Virtual Machine (VM)
+
+				Technology that would let us safely and securely run multiple applications on single server
+
+				Hypervisor is a computer software , firmware or hardware that allows partitioning the resources
+					of cpu among OS or independent programs
+
+				Hypervisor is a form of Virtualization Software
+
+
+Hello Containers !!!!
+
+				In the container Model , the container is roughly a VM
+
+				The major diff is that every container does not require its own OS
+
+				All Containers on a single host share a single OS , freeing up huge amount of system
+					resources such as CPU,RAM and storage
+
+				Reduces the licensing cost
+
+				Containers are fast to start and ultra-portable
+
+					
+				Docker Inc. made containers Simple !!!
+
+				Docker is a computer program that performs OS level virtualization , also known as CONTAINERIZATION
+
+
+				Docker Components
+
+						Docker Image 
+						Docker CLI
+						Docker Server
+						Docker Hub
+
+
+			Docker/Podman Image
+					Blueprint for Docker/Podman containers
+					Dockerfile is the initialization point of the Docker containe lifecycle
+					The image acts like a source of all the required files and directories to run the specific application
+
+					We need Docker file to build Docker image and subsequently run a Container based on that image
+
+		
+					1) using public Docker images [Dockerfile not needed to create]
+					2) Building customized Docker images [Customized Dockerfile to be created]
+
+
+		Docker Hub	=> Container Registry 	
+				Is for Images
+				https://hub.docker.com , container-registry.oracle.com , registry.access.redhat.com
+				Its collection of public and private images
+
+
+		Docker/Podman server	=> Container engine
+				Docker/Podman server does all the image ,network,volume and container related task
+				It looks at the image if present locally ; otherwise it downloads them from Container Registry 
+
+		Docker Client(CLI)
+				
+				Gateway to interact with Docker/Podman on any system
+
+
+	Docker/Podman Image
+
+				------------------> Container1				Running instance of the Docker/Podman image
+				------------------> Container2				Running instance of the Docker/Podman image
+				------------------> Container3				Running instance of the Docker/Podman image
+				------------------> Container4				Running instance of the Docker/Podman image
+
+
+Container => is a process or set of processes that makes use of particular set of resource assigned to it to run the app
+
+Running a Container
+
+1)Creating a Container	=> we take image and get diff resources allocated to the container
+
+							docker container create <yourContainerName>			
+
+2)Running a Container	=> Once resources are allocated , running the container includes the execution of the application
+
+
+
+
+Dockerfile is a simple text file without any extension with fixed name "Dockerfile"
+
+
+Dockerfile process of creation
+
+Mention base image ------> Add some additional programs -----> Specify a startup Command
+
+Commands used with a Dockerfile,  to create a Dockerfile
+
+
+FROM
+COPY
+WORKDIR
+EXPOSE
+RUN
+CMD OR ENTRYPOINT
+
+
+	 
+
+	Blue Print 
+	Image
+				---------> process Container running 			resources allocation cpu,mem,network
+				---------> process Container running			resources allocation cpu,mem,network
+				---------> process Container running			resources allocation cpu,mem,network
+				---------> process Container running			resources allocation cpu,mem,network
+				---------> process Container running			resources allocation cpu,mem,network
+	
+
+
+
+	docker/podman
+
+	docker build
+	podman build
+
+	docker run
+	podman run
+
+
+
+
+
+docker pull <imageName>
+
+docker container run <imageName>
+
+# start container process based on debian image
+
+--name		our name to the container
+-it			interactive terminal
+
+
+
+Step1:		Get debian image on your machine			docker pull debian
+			debian OS unix flavour
+
+
+Step2:		start a container process using debian image and enter into the container bash shell
+
+
+			docker container run  -it  --name   myappcont  --hostname projmac   debian  bash
+
+			root@projmac$	apt-get update
+
+			root@projmac$	apt-get install cowsay fortune
+
+			root@projmac$	/usr/games/fortune | /usr/games/cowsay			
+
+			root@projmac$	exit
+
+			----------------------------windows prompt----------------------------
+			
+
+			docker    commit    myappcont     ora_gamesimage
+
+			docker images 
+
+
+			docker container run  -it  --name   newappcont  --hostname newprojmac   ora_gamesimage  
+
+			root@newprojmac$	/usr/games/fortune | /usr/games/cowsay
+
+			root@newprojmac$   exit
+
+
+
+
+
+## Creating our own customized image
+
+Step1:		create a fine named "Dockerfile"  with no extension
+
+Step2:		Edit the Dockerfile 
+
+
+	FROM debian                  
+
+	RUN apt-get update && apt-get install -y fortune cowsay
+	
+
+Step3:	Build our image named ora_imagegamesproj
+
+
+	docker   build   -t   ora_imagegamesproj	C:\loTodockerFile\
+
+Stp4:	docker container run -it  --name newcontapp    ora_imagegamesproj
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

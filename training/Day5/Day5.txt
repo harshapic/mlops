@@ -1,0 +1,14 @@
+
+
+MLFLOW is an API that allaows you to integrate MLOPS principles into your project		
+
+
+		Creating Experiments
+
+		Model and Metrics Logging
+
+		Compare Model Metrics
+
+		Model Registry
+
+		Local Deployment

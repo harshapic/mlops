@@ -1,0 +1,283 @@
+
+
+
+Start				9:30am IST
+
+15min break		11:00am
+
+1hr break			1:00pm
+
+15min break		3:45pm
+
+Stop				5:30pm
+
+
+
+*******************Rule based Application Development*******************
+
+Explict Rule / Buisness Logic:: Write a program to get the output thats twice the input
+Input Data: 2,3,4,5,6
+
+*******************Machine Learning********************
+
+Implict Rule / Pattern Learning :: Output is Twice the Input 
+Pattern :: Calculation done on input to get the required output
+
+
+Game::	Guess the number??
+
+		Input Number			Output Number
+
+			2		=		4
+			3		=		6
+			4		=		8
+			5		=		10
+			6		=		????	12	predicted		actual	12
+
+			Error = diff(actual,predicted) ~ 0	100%	accurate
+
+
+
+
+
+
+
+
+
+
+		Retraining
+			1. (old data + new data) +Same features + same Model = Retrained Model
+
+		ReModeling
+				1.same old features + new algo  = New Model
+				2.new features + new algo  = New Model
+
+
+
+		Stats collected during						Stats collected during
+		Model Building							Real Time After Model Deployment
+
+		mean								mean
+		median								median
+		std									std
+		variance								variance
+		accuracy								accuracy
+		Error									Error
+
+
+
+Training Data		10	20	30	40	50	60
+
+Testing Data		11.23	21.66	35.44	40.90	55.67	59.99	
+
+
+
+Discrete values are categorical in nature e.g customer response (Yes/No),  class prediction (cat,dog,flower)
+
+Continuous values are non-categorical in nature e.g. predict percentage , numerical values like salary,profit ,height,weight...
+
+
+Model Implementation	=> Experimentation
+									Remember & Generalize 
+SUPERVISED LEARNING				Input Data & Output Data		Statistical Formula
+	Regression			If the value to Predict is Continuous 
+		Linear Regression
+		Polynomial Reg
+		DecisionTree Regression
+		RandomForest Regression
+
+	Classification		If the value to Predict is Discrete 
+		Naive Bayes
+		DecisionTree classifier
+		RandomForest Classifier
+		Logistic Regression
+		K nearest Neighb.	
+		Support Vector Machine
+									Remember & Generalize
+UNSUPERVISED LEARNING				Input Data					Statistical Formula
+		
+		K-Means Clustering
+		Hierarchical-clustering
+
+									Adaptiveness
+REINFORCEMENT LEARNING			Data feeded on the Go		Statistical Formula
+
+		Upper Confidence Bound
+		Thompson Sampling
+		Q-Learning
+									Remember & Generalize
+DEEP LEARNING					Input Data & Output Data		Neural Network Architecture
+
+		Artificial Neural Network			Structured data processing
+		Convolutional Neural Network		Image Processing
+		Recurrent Neural Network			Sequential data processing			TimeStep
+																RNN - good in small seq processing
+																LSTM - good in small/long seq processing
+																long short term memory
+
+
+
+
+
+
+Continuous value prediction , Measure of Model Performance is MSE or RMSE
+
+YrsExp		ActualSal		PredictedSal		Error = diff(actual,predicted) = avg(diff(actual,predicted)^2)
+
+1			10000		10500			-500	
+2.5			12000		12000			0
+3			15000		20000			-5000
+3.5			17000		11000			6000
+4			20000		19000			1000
+4.5			25000		27000			-2000
+											--------------------- Error MSE , number with no units ~ 0
+											--------------------- sqrt(MSE) = RMSE with units of data ~ 0
+																	Root mean square error
+
+============================================================
+
+Discrete Value Prediction , Measure of Model Performance Accuracy score
+
+
+
+Age		ActualReponse		PredictedResponse		Accuracy = 6/9*100 = 66% accurate score
+
+20			0			0
+30			1			1
+21			0			0
+35			1			0
+40			1			1
+45			1			1
+50			0			1
+18			0			0
+19			1			0
+
+
+
+In Real-Time
+
+We get the following Data Sets independently Sampled 
+
+1)	Training Set	60%			We train on training data
+
+2)	Validation Set	20%			After training we check how well it performs on the validation set
+
+3)	Testing Set 	20%			When we have final Model (Model that has performed well on both training and validation)
+							We evaluate it on the test set to go and get unbiased estimation of its performance
+
+
+Encoding / Dummy variable / OneHotEncoding
+
+numOfDummy = numOfUniq-1
+
+France		d0_F			0
+Germany		d1_G			1
+India			d2_I			2
+Spain		d3_S			3
+						4
+						5
+
+
+Geography		d0_F		d1_G		d2_I		d3_S	
+
+France		1		0		0		0
+Spain		0		0		0		1
+France		1		0		0		0
+Germany		0		1		0		0
+France		1		0		0		0
+India			0		0		1		0
+Spain
+France
+Germany
+France
+France
+
+
+
+
+
+					Age		Salary		BankBalance		CreditScore		OwnHouse
+
+					24		25000		75000			650				1	
+
+
+
+
+
+
+"""
+fit()    applies learning , set the properties in the object
+e.g. mean = ___ X   std = ___ X
+
+transform()      apply the fitted properties and make changes to the target
+e.g.X-meanX/stdX
+
+fit()
+transform()
+
+fit_transform()
+
+"""
+
+
+
+
+K-Fold Cross validation			Confirms the models robustness of learning , quality of training sample that it was trained on
+
+X_train,y_train	100 rows
+
+K- Folds	K = 5-10		K= 5
+
+Fold-1	20 rows
+Fold-2	20 rows
+Fold-3	20 rows
+Fold-4	20 rows
+Fold-5	20 rows
+
+Cross validation		90-10 split
+
+Training			Validation			Accuracy
+
+Fold-1-2-3-4		Fold-5			86%
+Fold-1-2-3-5		Fold-4			85%
+Fold-1-2-4-5		Fold-3			87%
+Fold-1-3-4-5		Fold-2			86%
+Fold-2-3-4-5		Fold-1			87%
+
+								std <= +- 1%		Good Fit , learned well
+--------------------------------------------------------------------------------------------------------------------------
+
+Cross validation		90-10 split
+
+Training			Validation			Accuracy
+
+Fold-1-2-3-4		Fold-5			86%
+Fold-1-2-3-5		Fold-4			95%
+Fold-1-2-4-5		Fold-3			77%
+Fold-1-3-4-5		Fold-2			66%
+Fold-2-3-4-5		Fold-1			97%
+
+								std > +- 1%		overfitting , model overlearned on training 
+												Fix (1) get more data - resample / increase sample size
+													(2) Reduce model complexity
+													(3) eliminate X features 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

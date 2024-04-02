@@ -1,0 +1,31 @@
+
+
+
+localhost:8080 => jenkins
+1)Jenkins create  3 projects "FreeStyle" project names :: Train, Test, Endpoint 
+under Build Steps property 
+choose Execute Windows batch command 
+Copy the command for train test endpoint from relevant sections of file "jenkin-cmd-script.txt"
+also set the path to project folder under "use custom workspace"
+
+
+2)Download Promethus and run the setup (port localhost:9090) 
+status --> Target 
+Promethus.yaml in its setup folder , we can set the jobs
+Edit promethus.yaml to add python endpoint (copy code from promethus_yaml.txt)
+
+3)Download Grafana and the setup (port localhost:3000) 
+default username : admin  password:admin (reset password again to admin)
+setup connection to promethus (connection--> Datasource --> promethus --> promethus url)
+
+4) Jenkins create project type pipeline name it "master"
+
+under Pipeline property --> script put the code from jenkins-piplineCode.txt file in project folder
+Apply and Save
+
+access model at localhost 8081
+Monitor the metrics in grafana dashboard created by you
+
+
+
+	

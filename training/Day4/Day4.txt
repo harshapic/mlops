@@ -1,0 +1,174 @@
+
+
+Natural Language Processing			Text Preprocessing 
+
+nltk => natural Lang Toolkit
+
+Reviews						Liked
+
+Wow...Loved this place !!!			1
+Crust is not that good :(			0
+Great Place will come Back :)		1
+										
+Step1: Substitute all non-alphabets with a space , using python re package
+
+Wow Loved this place 		
+Crust is not that good 
+Great Place will come Back 
+
+Step2: Convert the review to lower case, python lower()
+
+wow loved this place 		
+crust is not that good 
+great place will come back 
+
+
+Step3: Convert the review to tokens of words , using split() method in python
+		Tokenization
+
+[wow, loved, this, place] 		
+[crust ,is ,not, that ,good ]
+[great, place, will, come ,back] 
+
+Step4: Eliminate stop words , using nltk stopwords
+
+[wow, loved, place] 		
+[crust  ,not ,good ]
+[great, place] 
+
+
+Step5: Stemming of words , using nltk stemmer
+
+love		loved		lovely	lovable
+
+love		love		love		love
+
+[wow, love, place] 		
+[crust  ,not ,good ]
+[great, place] 
+
+Step6: join the words to stmt , using join method
+
+wow love place
+crust  not good 
+great place
+
+Step7: Convert text to Number using CountVectorizer
+
+				crust		good		great		love		not		place		wow		Liked	
+
+wow love place		0		0		0		1		0		1		1		1	
+crust  not good 		1		1		0		0		1		0		0		0		
+great place		0		0		1		0		0		1		0		1	
+
+Step8: Split the data into Train-Test , choose algorithm and check accuracy
+
+
+Text To Sequence
+
+this is my class and this is subject of my class data science
+8,3,4,1,0,8,3,7,5,4,1,2,6
+
+
+and 			0
+class 		1
+data			2
+is 			3
+my 			4
+of 			5
+science		6
+subject 		7
+this 			8
+
+
+
+
+
+
+
+username:				tseuser
+
+region-id				us-ashburn-1
+
+Authentication Token		
+
+Cluster-id				ocid1.cluster.oc1.iad.aaaaaaaafkpv7rq2m2lanpq5ib42y62aihkxbzoc6jx5dguxoczaogqzlzca
+
+
+
+
+kubectl create secret docker-registry 
+			ocir-secret-tseusermk 
+			--docker-server=us-ashburn-1.ocir.io 
+			--docker-username='idrues0zhwlo/tseuser' 
+			--docker-password=' ' 
+			--docker-email='admin@tsecloud.in' 
+			-n ns-tseusermk
+
+
+
+
+kubectl create deployment 
+			deploy-tseusermk 
+			--image=us-ashburn-1.ocir.io/idrues0zhwlo/us-ashburn-1-ocir/oci_sample_webapp_tseusermk:latest 
+			-n ns-tseusermk
+
+kubectl expose deployment 
+			deploy-tseusermk 		# deployment name
+			--type=LoadBalancer 
+			--name=svc-tseusermk 	# service name
+			--port=80 				# outer world
+			--target-port=80 		# port in container on kube cluster in the pod	
+			-n ns-tseusermk		# namespace on kube cluster
+
+oci ce cluster 
+		create-kubeconfig 
+		--cluster-id ocid1.cluster.oc1.iad.aaaaaaaafkpv7rq2m2lanpq5ib42y62aihkxbzoc6jx5dguxoczaogqzlzca  
+		--file $HOME/.kube/config 
+		--region us-ashburn-1 
+		--token-version 2.0.0 
+		--kube-endpoint PUBLIC_ENDPOINT
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

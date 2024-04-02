@@ -1,0 +1,23 @@
+
+Step1:  Change dir 
+	cd	_<path>_\StreamlitDemoDocker
+
+Step2:	 docker   build    -t   mldemo1-api   .				
+
+Step3:	 docker  run  -p  8501:8501  mldemo1-api
+
+Step4:	http://localhost:8501
+
+
+
+
+
+
+
+
+
+
+
+
+
+

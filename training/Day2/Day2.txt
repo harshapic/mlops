@@ -1,0 +1,172 @@
+https://scikit-learn.org/stable/datasets.html
+
+Machine Learning Deployment as a Web service
+
+Flask Framework			pip install flask
+FastApi
+Streamlit
+
+
+Flask					=> Host the model without any UI as a web service
+					=> predictions would be taken just using the URL 
+
+Flask	 + custome UI		=> Host the model with a UI designed by us e.g. html page and
+					associate it with the model and host it  as a web service
+					=> predictions would be taken just using the URL & interact with the UI
+
+Flask  + flasgger		=> Host the model with a UI designed by using "flassger python module" and
+					associate it with the model and host it  as a web service
+					=> predictions would be taken just using the URL & interact with the UI
+					=> "flassger python module" allows us to design UI within python scripts using YAML syntax
+
+
+Streamlit				=> Hosting & UI design facility and make model available as a webservice
+
+FastAPi				=> Hosting & UI design facility and make model available as a webservice
+
+
+
+
+
+
+Flask 
+
+route()		URL, options
+
+options		method	=> Flask HTTP methods 
+					=> Http protocol is the basis of data communication in www
+
+			diff methods for retriving data from a specified URL are defined in the protocol
+
+			diff HTTP methods
+
+GET		GET message is send and the server returns the data
+
+POST		Used to send HTML form data to the server. The data received by the POST method is not cached by the server
+
+HEAD	Same as GET method , but no response body
+
+PUT	
+
+DELETE	
+
+
+
+
+Code Files Version Control			Code Repo like GIT
+
+Data version Control
+
+DVC
+Neptune
+
+
+
+
+VERSION	
+
+data 		traningDataSampleFile_v1.0.0.csv		Model1		Accuracy
+
+		traningDataSampleFile_v1.1.0.csv		Model2		Accuracy
+
+		traningDataSampleFile_v1.2.0.csv		Model3		Accuracy
+
+		traningDataSampleFile_v2.0.0.csv		Model4		Accuracy
+
+
+
+
+
+
+
+
+
+
+
+
+
+data files tracking		---> DVC
+
+metadata of datafile 		----> GIT
+
+
+
+
+
+
+
+developer			devEnv		modelCode.py			numpy==1.23.1, pandas=1.1.1, python 3.8
+
+
+
+tester			testEnv		modelCode.py			numpy==1.20.0,pandas==0.2.1, python 3.6	
+
+
+
+it_engg			itEnv			modelCode.py			numpy==1.24.4,pandas==2.2.1, python 3.9
+
+
+
+
+
+
+
+
+Step1: Create environment to run DVC Code
+
+		conda create -n dvcEnv python==3.7
+
+		conda env list
+
+		conda activate dvcEnv
+
+		pip install -r dvcRequirements.txt
+
+		pip install dvc
+
+		pip install jupyter
+
+		dvc --version
+
+
+		
+
+
+
+# dvcRequirements.txt
+numpy
+scikit-learn
+pandas
+matplotlib
+seaborn
+Flask
+flasgger
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

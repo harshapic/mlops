@@ -1,0 +1,287 @@
+
+#=========================================================================
+Your details
+#=========================================================================
+<yourName>     
+<yourRegion>		us-ashburn-1
+#=========================================================================
+AUTH Token 
+#=========================================================================
+
+##AUTH TOKEN - MK TSEEDU
+
+
+##OBJECT STORAGE NAMESPACE
+
+
+##Auth Token  		
+##tenancy 			
+
+
+#=========================================================================
+Repo Creation 
+#=========================================================================
+OCIR Repo name ::  <yourRegion>-dop-1-ocir-1/oci_sample_webapp_<yourName>
+##Public Repo
+
+#=========================================================================
+Continuous Integration and Continuous Delivery
+#=========================================================================
+oci ce cluster create-kubeconfig --cluster-id ___yourclusterid__ --file $HOME/.kube/config --region <regionName> --token-version 2.0.0 --kube-endpoint PUBLIC_ENDPOINT
+
+kubectl get nodes
+
+kubectl get namespace
+
+kubectl create ns ns-<Yourname>
+
+kubectl cluster-info
+
+kubectl create secret docker-registry ocir-secret-<yourName> --docker-server=<regionName>.ocir.io --docker-username='' --docker-password='' --docker-email='' -n ns-<yourName>
+
+
+
+kubectl get secrets -n ns-<yourName>
+
+
+#github  on cloud shell 
+git clone https://github.com/meghakarale/demo-repo-cicd-oci.git
+											
+Developer services > Application Integration > Notification > Topic
+
+Create Topic 	Name	<regionName>-dop-nt-<yourName>	
+
+Developer services > Devops > Project
+
+Create devops project			<regionName>-dp-<yourName>-lstmmodel
+description                        This project is for ci/cd of machine learning model
+Select Topic   					<regionName>-dop-nt-<yourName>	 
+
+Enable Logs							
+
+
+Developer services > Devops > Project
+Select created project
+Click External Connections		Name	<regionName>-dop-ec-01-<yourName>
+											desc      connecting to github
+											choose	vault-name / vault-secret	
+											# Note click on validate connection after create dynamic grp & policies
+											
+
+Developer services > Devops > Project
+Select created project
+Code Repository >     Name				<regionName>-dop-cr-01-<yourName>
+								description  	this repo will be cloned with git 
+								branch   		 main 
+								
+Clone Repo and copy HTTPS
+
+# cloud shell
+
+cd ~
+
+git clone https://____
+
+Auth Token  
+username									
+
+cd demo-repo-cicd-oci             # you get this after you clone my git repo clone  
+                                            # git clone https://github.com/meghakarale/demo-repo-cicd-oci.git
+
+cp * ~/<regionName>-dop-cr-01-<yourName>
+
+cd ~/<regionName>-dop-cr-01-<yourName>
+
+git remote -v
+
+git add .
+git config --global user.email "youremail@gmail.com"
+git config --global user.name "yourName"
+git commit -m "first push into oci Code Repository"
+git push -u -f origin main
+
+# code editor
+Code Repository > <regionName>-dop-cr-01-<yourName> > Files
+# start seeing all files 
+
+#====================================
+Create Artifact Registry and Environment
+#====================================
+Developer > Containers & Artifacts  >Artifact Registry
+
+Name 		<regionName>-1-dop-ar-01-<yourName>
+				Immutable artifacts
+				
+Devops > Projects
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+
+Artifacts				Add Artifacts
+Name				<regionName>-dop-af-01-<yourName>			
+Type					container image repository
+
+Fully qualified image name			region.ocir.io/tenancyNamespace/region-dop-1-ocir-1/oci_sample_webapp_:${BUILDRUN_HASH}
+
+
+Allow Parameterization				
+
+#====================================
+Create Reference to Kubernetes Manifest
+#====================================
+
+Devops > Projects
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+
+Artifacts				Add Artifacts
+Name				<regionName>-1-dop-af-02	-<yourName>	
+Type					Kubernetes Manifest
+
+Artifact Registry Repo		<regionName>-1-dop-ar-01-<yourName>    # you created it before choose that
+Artifact Location				custom location
+	
+					
+Artifact Path			<yourName>-oke-manifest
+version					${BUILDRUN_HASH}	
+Allow Parameterization
+
+#====================================
+Create Devops Environment
+#====================================
+Devops > Projects
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+
+Create Environments				Oracle Kubernetes Engine
+Name									<regionName>-dop-env-01-<yourName>
+description								Env pointing to pre-created oke cluster
+Region												
+cluster									Choose cluster from drop down list as per your OCI userName   # example clusterUK-user1		
+
+#====================================
+Automate Web App
+#====================================
+
+
+cloud shell
+
+cd   ~/<regionName>-dop-cr-01-<yourName>
+
+git checkout main
+
+##code Editor modfy Helloworld-lb.yaml with image tag ${BUILDRUN_HASH}
+
+git add .
+git status
+git commit -m "changes to code to test trigger"
+git push -u -f origin main
+
+Auth Token  ____
+username	____
+
+#======================================
+Create Devops build Pipeline
+#======================================
+Add Policies 
+Devops > Projects
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+
+Build Pipeline
+Name				<regionName>-bpl-01	-<yourName>		
+description			This is the Build pipeline for mk
+
+Add stage	with + icon	Managed Build
+stage Name					Build-Demo-WebApp-<yourName>
+Description						This stage executes the commands in build_spec.yaml 
+Primary code repository	<regionName>-dop-cr-01-<yourName>		# oci code repository created by you 
+
+
+
+Add stage	with + icon	Deliver Artifacts
+stage Name			Push WebApp Artifacts <yourName>
+Description			This stage uploads artifacts to registeries
+
+select artifacts		<regionName>-dop-af-02-<yourName>
+							<regionName>-dop-af-01-<yourName>
+							
+Associate artifacts with build result
+
+<regionName>-dop-af-01-<yourName>		oke_app_base
+<regionName>-dop-af-02-<yourName>		oke_deploy_manifest
+							
+							
+#======================================
+Create Deployment Pipeline
+#======================================
+
+Add Policies 
+Devops > Projects > Deployment Pipeline
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+
+Name				<regionName>-dpl-01-<yourName>
+description			This is the deployment pipeline for mk
+
+Add stage	+			Apply manifest to your kubernetes cluster 
+stage name			OCI-WebApp-Deployment-<yourName>
+Description				Deploys the sample WebApp to OKE cluster			
+OKE environment	<regionName>-dop-env-01-<yourName>         # previously created by you 				
+Select one or more artifacts	<regionName>-dop-af-02-<yourName> # previously created by you 
+If validation fails, automatically rollback to the last successful version?		YES
+
+
+#======================================
+Create stage Trigger Deployment stage in build pipeline
+#======================================
+Add Policies 
+Devops > Projects	
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+Build Pipeline				<regionName>-bpl-01	-<yourName>	
+							
+
+Add stage	+ at the bottom of Push Artifacts
+							Trigger Deployment <yourName>
+stage name			Trigger OKE Deployment
+Description				This triggers deployment pipeline <regionName>-dpl-01-<yourName>
+Select deployment pipeline	<regionName>-dpl-01-<yourName>
+Send build pipelines Parameters    # check this box 
+
+#======================================
+Automate Sample Web App
+#======================================
+start the build
+
+kubectl get svc -n ns-<yourName>
+#======================================
+Automate Sample Web App for code changes
+#======================================
+Devops > Projects	> Triggers
+
+Created previously		<regionName>-dp-<yourName>-lstmmodel
+create trigger		
+
+Name								code-change-trigger-<yourName>
+Desc									this trigger builds pipeline on code changes in code repo
+Source connection				oci code repository
+Select code repository			<regionName>-dop-cr-01-<yourName>
+Add action 							build pipeline			name <regionName>-1-bpl-01-<yourName>
+Event 								PUSH
+
+
+## cloud shell 
+cd   ~/<regionName>-dop-cr-01-<yourName>/
+
+code Editor modfy appRequest.py and change the header line 
+streamlit.title("Sentiment Analysis - LSTM Model Created By Oracle Global ")
+
+git add .
+git status
+git commit -m "changes to code to test trigger"
+git push -u -f origin main
+
+Auth Token  ___
+username	___            
+
+Check the pipeline build and refresh the page 

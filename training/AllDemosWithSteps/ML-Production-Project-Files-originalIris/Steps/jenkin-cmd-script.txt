@@ -1,0 +1,19 @@
+# copy this in Train poject
+
+call activate ./env
+
+python src/train.py
+
+
+# copy this in Test poject
+
+call activate ./env
+
+python src/test.py
+
+
+# # copy this in Enpoint poject
+
+call activate ./env
+
+python src/endpoint.py

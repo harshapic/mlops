@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lstmmodel-ml-deployment-<user-id>
+  namespace: ns-<user-id>
+spec:
+  selector:
+    matchLabels:
+      app: lstmmodelml
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: lstmmodelml
+    spec:
+      containers:
+      - name: lstmmodelml
+    # enter the path to your image, be sure to include the correct region prefix    
+        image: <your OCIR Image full name>:${BUILDRUN_HASH}
+        ports:
+        - containerPort: 8501
+      imagePullSecrets:
+    # enter the name of the secret you created  
+      - name: ocir-secret-<user-id>
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: lstmmodel-ml-service-<user-id>
+  namespace: ns-<user-id>
+  annotations:
+    oci.oraclecloud.com/load-balancer-type: "lb"
+    service.beta.kubernetes.io/oci-load-balancer-shape: "flexible"
+    service.beta.kubernetes.io/oci-load-balancer-shape-flex-min: "10"
+    service.beta.kubernetes.io/oci-load-balancer-shape-flex-max: "100"
+spec:
+  type: LoadBalancer
+  ports:
+  - port: 80
+    protocol: TCP
+    targetPort: 8501
+  selector:
+    app: lstmmodelml
